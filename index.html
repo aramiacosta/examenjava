@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repaso de JavaScript</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+    <header>
+        <h1>Guía de Repaso: JavaScript</h1>
+        <nav>
+            <ul>
+                <li><a href="#variables">Variables y Tipos</a></li>
+                <li><a href="#operadores">Operadores</a></li>
+                <li><a href="#condicionales">Condicionales</a></li>
+                <li><a href="#bucles">Bucles</a></li>
+                <li><a href="#arrays">Arrays</a></li>
+                <li><a href="#funciones">Funciones</a></li>
+                <li><a href="#dom">DOM</a></li>
+                <li><a href="#eventos">Eventos</a></li>
+                <li><a href="#math">Math</a></li>
+                <li><a href="#strings">Strings</a></li>
+                <li><a href="#fechas">Fechas</a></li>
+                <li><a href="#formularios">Formularios</a></li>
+                <li><a href="#errores">Errores Típicos</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section id="variables">
+            <h2>1. Variables y tipos</h2>
+            <p><strong>Explicación:</strong> Las variables son "cajas" donde guardamos datos. Usamos <code>let</code> para valores que pueden cambiar y <code>const</code> para valores fijos. Los tipos de datos básicos son números, cadenas de texto (strings) y booleanos (true/false).</p>
+            <pre><code>let edad = 25; // Número
+const nombre = "Ana"; // String
+let esEstudiante = true; // Booleano</code></pre>
+            <p><strong>Qué hace este código:</strong> Declara una variable numérica que puede cambiar, una constante de texto que no cambiará, y una variable booleana que indica si algo es verdadero o falso.</p>
+        </section>
+
+        <section id="operadores">
+            <h2>2. Operadores</h2>
+            <p><strong>Explicación:</strong> Permiten realizar operaciones matemáticas (+, -, *, /) o comparaciones (>, <, ===, !==). Es importante usar <code>===</code> para comparar porque verifica que tanto el valor como el tipo de dato sean iguales.</p>
+            <pre><code>let suma = 5 + 3; // 8
+let esMayor = suma > 5; // true
+let esIgual = (5 === "5"); // false</code></pre>
+            <p><strong>Qué hace este código:</strong> Suma dos números, verifica si el resultado es mayor que 5 y comprueba si el número 5 es estrictamente igual al texto "5" (lo cual es falso porque son tipos diferentes).</p>
+        </section>
+
+        <section id="condicionales">
+            <h2>3. Condicionales</h2>
+            <p><strong>Explicación:</strong> Los condicionales (<code>if</code> / <code>else</code>) permiten al programa tomar decisiones. Si una condición se cumple, se ejecuta un bloque de código; si no, se puede ejecutar otro.</p>
+            <pre><code>let nota = 7;
+if (nota >= 5) {
+    console.log("Aprobado");
+} else {
+    console.log("Suspenso");
+}</code></pre>
+            <p><strong>Qué hace este código:</strong> Evalúa si la variable nota es mayor o igual a 5. Como vale 7, imprime "Aprobado" en la consola.</p>
+        </section>
+
+        <section id="bucles">
+            <h2>4. Bucles</h2>
+            <p><strong>Explicación:</strong> Los bucles repiten un bloque de código varias veces. El bucle <code>for</code> se usa cuando sabemos cuántas veces queremos repetir algo.</p>
+            <pre><code>for (let i = 0; i < 3; i++) {
+    console.log("Vuelta número: " + i);
+}</code></pre>
+            <p><strong>Qué hace este código:</strong> Crea un contador <code>i</code> que empieza en 0. Repite el <code>console.log</code> mientras <code>i</code> sea menor que 3, sumando 1 a <code>i</code> en cada vuelta.</p>
+        </section>
+
+        <section id="arrays">
+            <h2>5. Arrays</h2>
+            <p><strong>Explicación:</strong> Un array es una lista ordenada de datos. Se definen entre corchetes <code>[]</code> y podemos acceder a sus elementos mediante su posición (el primer elemento es el 0).</p>
+            <pre><code>let frutas = ["Manzana", "Pera", "Plátano"];
+frutas.push("Naranja"); // Añade al final
+console.log(frutas[0]); // Imprime "Manzana"</code></pre>
+            <p><strong>Qué hace este código:</strong> Crea una lista de frutas, añade "Naranja" al final usando el método <code>push()</code> y luego imprime el primer elemento de la lista.</p>
+        </section>
+
+        <section id="funciones">
+            <h2>6. Funciones</h2>
+            <p><strong>Explicación:</strong> Las funciones son bloques de código reutilizables. Las declaramos una vez y las podemos llamar ("ejecutar") todas las veces que queramos pasándoles datos (parámetros).</p>
+            <pre><code>function saludar(nombre) {
+    return "Hola, " + nombre;
+}
+console.log(saludar("Carlos"));</code></pre>
+            <p><strong>Qué hace este código:</strong> Define una función que recibe un nombre y devuelve un saludo. Luego llama a la función pasándole "Carlos" y lo imprime en consola.</p>
+        </section>
+
+        <section id="dom">
+            <h2>7. DOM (Document Object Model)</h2>
+            <p><strong>Explicación:</strong> El DOM es la representación de nuestra página HTML en JavaScript. Nos permite seleccionar etiquetas, cambiar su contenido o modificar sus estilos desde el código JS.</p>
+            <pre><code>const elemento = document.getElementById("miTexto");
+elemento.textContent = "Texto modificado por JS";</code></pre>
+            <p><strong>Qué hace este código:</strong> Busca en el HTML un elemento con el ID "miTexto" y le cambia el texto visible.</p>
+            <div class="interactivo">
+                <p id="texto-dom">Este es el texto original.</p>
+                <button id="btn-dom">Cambiar Texto usando el DOM</button>
+            </div>
+        </section>
+
+        <section id="eventos">
+            <h2>8. Eventos</h2>
+            <p><strong>Explicación:</strong> Los eventos son acciones que ocurren en la página web (un clic, mover el ratón, pulsar una tecla). Con <code>addEventListener</code> podemos "escuchar" esos eventos y ejecutar código cuando sucedan.</p>
+            <pre><code>boton.addEventListener("click", function() {
+    alert("¡Has hecho clic!");
+});</code></pre>
+            <p><strong>Qué hace este código:</strong> Le indica a un botón que, cuando reciba un clic, ejecute una función que muestra una ventana emergente de alerta.</p>
+            <div class="interactivo">
+                <button id="btn-evento">¡Haz clic aquí!</button>
+                <p>Contador de clics: <span id="contador-clics">0</span></p>
+            </div>
+        </section>
+
+        <section id="math">
+            <h2>9. Math</h2>
+            <p><strong>Explicación:</strong> <code>Math</code> es un objeto de JavaScript que contiene herramientas matemáticas. Permite redondear números, buscar el máximo, o generar números aleatorios.</p>
+            <pre><code>let aleatorio = Math.random(); // Número entre 0 y 0.999...
+let redondeado = Math.floor(4.9); // Redondea hacia abajo (4)</code></pre>
+            <p><strong>Qué hace este código:</strong> Genera un número decimal aleatorio entre 0 y 1, y luego redondea hacia el entero inferior el número 4.9.</p>
+        </section>
+
+        <section id="strings">
+            <h2>10. Strings (Cadenas de texto)</h2>
+            <p><strong>Explicación:</strong> Los textos tienen propiedades y métodos integrados. Podemos saber cuántas letras tienen, convertirlos a mayúsculas o buscar partes de texto dentro de ellos.</p>
+            <pre><code>let frase = "Hola Mundo";
+console.log(frase.length); // 10
+console.log(frase.toUpperCase()); // "HOLA MUNDO"</code></pre>
+            <p><strong>Qué hace este código:</strong> Muestra la longitud de la frase (cuántos caracteres tiene, incluyendo espacios) y la convierte toda a letras mayúsculas.</p>
+        </section>
+
+        <section id="fechas">
+            <h2>11. Fechas</h2>
+            <p><strong>Explicación:</strong> Usamos el objeto <code>Date</code> para trabajar con fechas y horas. Al crear un `new Date()` obtenemos el momento exacto actual.</p>
+            <pre><code>let hoy = new Date();
+console.log(hoy.getFullYear()); // Devuelve el año actual</code></pre>
+            <p><strong>Qué hace este código:</strong> Crea un objeto con la fecha y hora actuales, y luego extrae únicamente el año (por ejemplo, 2026).</p>
+        </section>
+
+        <section id="formularios">
+            <h2>12. Formularios</h2>
+            <p><strong>Explicación:</strong> Al enviar un formulario, la página suele recargarse. En JS usamos <code>event.preventDefault()</code> para evitar esa recarga y poder procesar los datos introducidos manualmente.</p>
+            <pre><code>form.addEventListener("submit", function(event) {
+    event.preventDefault(); // Evita recargar la web
+    console.log("Formulario enviado");
+});</code></pre>
+            <p><strong>Qué hace este código:</strong> Escucha cuando el formulario intenta enviarse. Detiene el envío por defecto (que recargaría la página) e imprime un mensaje en consola.</p>
+            <div class="interactivo">
+                <form id="mi-formulario">
+                    <label for="nombre-input">Introduce tu nombre:</label>
+                    <input type="text" id="nombre-input" required>
+                    <button type="submit">Enviar Formulario</button>
+                </form>
+                <p id="mensaje-form"></p>
+            </div>
+        </section>
+
+        <section id="errores">
+            <h2>13. Errores típicos</h2>
+            <p><strong>Explicación:</strong> Programando es normal cometer fallos. Algunos clásicos son: olvidar cerrar llaves o paréntesis, confundir `=` (asignar) con `===` (comparar), o intentar acceder a una variable que no existe (undefined).</p>
+            <pre><code>// Error común: Usar una variable sin declarar
+// console.log(apellido); -> ReferenceError
+
+// Error común: Asignar en lugar de comparar
+let a = 5;
+if (a = 10) { // ¡Cuidado! Esto asigna 10 a 'a', no compara.
+    // Esto siempre se ejecutará porque 10 es "truthy"
+}</code></pre>
+            <p><strong>Qué hace este código:</strong> Muestra dos errores clásicos en comentarios: intentar imprimir algo que no existe y usar un solo signo de igual dentro de un <code>if</code>.</p>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Web de repaso creada para la asignatura de Desarrollo Web.</p>
+    </footer>
+
+    <script src="web.js"></script>
+</body>
+</html>
